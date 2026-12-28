@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, initial-scale=1.0" />
+<title>অদৃশ্য যন্ত্র V6 — Swiss-Apple Editorial Cinema</title>
+<style>
+  @font-face {
+    font-family: 'Hind Siliguri';
+    src: url('/fonts/HindSiliguri-Regular.ttf') format('truetype');
+    font-weight: 400; font-style: normal;
+  }
+  @font-face {
+    font-family: 'Hind Siliguri';
+    src: url('/fonts/HindSiliguri-SemiBold.ttf') format('truetype');
+    font-weight: 600; font-style: normal;
+  }
+  @font-face {
+    font-family: 'Hind Siliguri';
+    src: url('/fonts/HindSiliguri-Bold.ttf') format('truetype');
+    font-weight: 700; font-style: normal;
+  }
+  @font-face {
+    font-family: 'Noto Serif Bengali';
+    src: url('/fonts/NotoSerifBengali.ttf') format('truetype');
+    font-weight: 100 900; font-style: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F4EFE6;
+    font-family: 'Hind Siliguri', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  }
+  .scene {
+    position: absolute; inset: 0; width: 1920px; height: 1080px;
+    display: none; overflow: hidden;
+  }
+  .scene.active { display: block; }
+
+  /* Luxury Editorial Palettes — ZERO cheap gradients, ZERO dot-grids, ZERO subtitle bars! */
+  .paper-bg {
+    background: radial-gradient(circle at 50% 35%, #FAF7F0 0%, #F4EFE6 65%, #EAE2D3 100%);
+    color: #111318;
+  }
+  .obsidian-bg {
+    background: radial-gradient(circle at 50% 42%, #191D26 0%, #101319 68%, #090B0F 100%);
+    color: #F4EFE6;
+  }
+  .vermilion-bg {
+    background: radial-gradient(circle at 50% 42%, #E84428 0%, #CF3016 68%, #A6200B 100%);
+    color: #FAF7F0;
+  }
+
+  /* Subtle Architectural Swiss Margin Hairlines (The Economist / Vox signature!) */
+  .swiss-frame {
+    position: absolute; inset: 48px 64px; pointer-events: none;
+    border-top: 1.5px solid currentColor; opacity: 0.16;
+  }
+  .swiss-hdr {
+    position: absolute; top: 62px; left: 64px; right: 64px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 22px; font-weight: 600; letter-spacing: 3px; opacity: 0.52;
+  }
+  .serif { font-family: 'Noto Serif Bengali', serif; }
+
+  /* Tactile subtle archival paper grain */
+  #grain {
+    position: absolute; inset: 0; pointer-events: none; z-index: 99;
+    opacity: 0.04; mix-blend-mode: multiply;
+  }
+  #grain.dark-mode { mix-blend-mode: screen; opacity: 0.032; }
+
+  /* Crisp Minimalist iPhone Fintech Card (Beat 4) */
+  .phone-shell {
+    width: 440px; height: 700px; border-radius: 56px;
+    background: linear-gradient(155deg, #272B36 0%, #12151C 60%, #090B0F 100%);
+    padding: 18px; position: relative;
+    box-shadow: 0 42px 86px rgba(17, 19, 24, 0.28), inset 0 1px 2px rgba(255,255,255,0.22);
+  }
+  .phone-inner {
+    width: 100%; height: 100%; border-radius: 42px; background: #FFFFFF;
+    padding: 46px 36px; display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .phone-notch {
+    width: 120px; height: 26px; border-radius: 13px; background: #111318;
+    margin: 0 auto 24px;
+  }
+
+  /* Smooth Curtain Wipe Transition Element */
+  #wipe-curtain {
+    position: absolute; inset: 0; z-index: 90; pointer-events: none;
+    background: #101319; transform: translateY(100%);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- SCENE 1: ARCHIVAL PAPER — TACTILE BANKNOTE DEPOSIT & ROLLING AMOUNT -->
+  <div class="scene paper-bg active" id="sc-b01">
+    <div class="swiss-frame"></div>
+    <div class="swiss-hdr"><span>অদৃশ্য যন্ত্র  /  অধ্যায় ০১</span><span>আমানত · অ্যাকাউন্ট #৪০৯২</span></div>
+    <canvas id="cv-b01" width="1920" height="1080"></canvas>
+  </div>
+
+  <!-- SCENE 2: DEEP OBSIDIAN — PRECISION MACHINED STEEL & BRASS BANK VAULT DIAL -->
+  <div class="scene obsidian-bg" id="sc-b02">
+    <div class="swiss-frame"></div>
+    <div class="swiss-hdr"><span>অদৃশ্য যন্ত্র  /  নিরাপত্তা</span><span>কেন্দ্রীয় ভল্ট সিস্টেম</span></div>
+    <canvas id="cv-b02" width="1920" height="1080"></canvas>
+  </div>
+
+  <!-- SCENE 3: SWISS VERMILION — DRAMATIC EDITORIAL SHOCK REVEAL -->
+  <div class="scene vermilion-bg" id="sc-b03">
+    <div class="swiss-frame"></div>
+    <div class="swiss-hdr"><span>অদৃশ্য যন্ত্র  /  বাস্তবতা</span><span>সত্য অনুসন্ধান</span></div>
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;" id="b03-wrap">
+      <div class="serif" id="b03-pre" style="font-size:56px;font-weight:500;opacity:0.9;margin-bottom:26px;letter-spacing:1px;">কিন্তু সত্যিটা হলো —</div>
+      <div id="b03-main" style="font-size:196px;font-weight:700;line-height:1.05;letter-spacing:-2px;position:relative;">
+        টাকাটা ওখানে নেই।
+        <div id="b03-rule" style="height:6px;background:#FAF7F0;width:0%;margin:22px auto 0;border-radius:3px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4: ARCHIVAL PAPER — APPLE FINTECH BALANCE vs REAL EMPTYING VAULT -->
+  <div class="scene paper-bg" id="sc-b04">
+    <div class="swiss-frame"></div>
+    <div class="swiss-hdr"><span>কাগজের হিসাব বনাম বাস্তব</span><span>রিজার্ভ অনুপাত: ১০%</span></div>
+    <div style="position:absolute;inset:120px 140px 80px;display:flex;align-items:center;justify-content:space-between;">
+      <!-- Left: Minimalist Apple Fintech Screen -->
+      <div id="b04-left" style="display:flex;flex-direction:column;align-items:center;">
+        <div class="phone-shell">
+          <div class="phone-inner">
+            <div>
+              <div class="phone-notch"></div>
+              <div style="font-size:24px;font-weight:600;color:#64748B;letter-spacing:1px;">সেভিংস অ্যাকাউন্ট</div>
+              <div style="font-size:74px;font-weight:700;color:#0F766E;margin-top:10px;line-height:1.05;">৳ ১,০০,০০০</div>
+              <div style="display:inline-block;margin-top:14px;padding:6px 18px;border-radius:999px;background:#ECFDF5;color:#059669;font-size:21px;font-weight:700;">● উপলব্ধ ব্যালেন্স</div>
+            </div>
+            <div style="border-top:1.5px solid #E2E8F0;padding-top:22px;">
+              <div style="display:flex;justify-content:space-between;font-size:22px;color:#475569;margin-bottom:14px;">
+                <span>নগদ জমা</span><span style="font-weight:700;color:#0F172A;">+ ৳ ১,০০,০০০</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:22px;color:#475569;">
+                <span>স্ট্যাটাস</span><span style="font-weight:700;color:#059669;">নিশ্চিতকৃত ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:24px;font-size:28px;font-weight:700;color:#475569;">মোবাইল স্ক্রিনে</div>
+      </div>
+
+      <!-- Center Hairline Divider -->
+      <div style="width:1.5px;height:560px;background:rgba(17,19,24,0.14);"></div>
+
+      <!-- Right: Architectural Vault Reality Gauge (100% -> 10%!) -->
+      <div id="b04-right" style="width:760px;">
+        <div style="font-size:26px;font-weight:700;letter-spacing:2px;color:#64748B;margin-bottom:14px;">আসল ভল্টে নগদ মজুদ</div>
+        <div id="b04-vault-amt" style="font-size:138px;font-weight:700;color:#D9381E;line-height:1.0;">৳ ১০,০০০</div>
+        <div style="margin-top:36px;width:100%;height:110px;border:2.5px dashed rgba(17,19,24,0.28);border-radius:16px;padding:10px;position:relative;background:rgba(17,19,24,0.03);">
+          <div id="b04-bar" style="height:100%;width:100%;background:#D9381E;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#FAF7F0;font-size:32px;font-weight:700;overflow:hidden;">১০%</div>
+          <div id="b04-empty-lbl" style="position:absolute;right:28px;top:50%;transform:translateY(-50%);font-size:28px;font-weight:700;color:#64748B;opacity:0;">৯০% ভল্টের বাইরে →</div>
+        </div>
+        <div class="serif" style="margin-top:28px;font-size:34px;color:#334155;">আইন অনুযায়ী ব্যাংক মাত্র <strong style="color:#D9381E;">১০%</strong> রিজার্ভ রাখলেই চলে।</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: ARCHIVAL PAPER — PRECISION 10% / 90% SPLIT & LOAN FLOW -->
+  <div class="scene paper-bg" id="sc-b05">
+    <div class="swiss-frame"></div>
+    <div class="swiss-hdr"><span>রিজার্ভ বনাম ঋণ প্রবাহ</span><span>ধাপ ০১ · ৯০% ঋণ</span></div>
+    <canvas id="cv-b05" width="1920" height="1080"></canvas>
+  </div>
+
+  <!-- SCENE 6: DEEP OBSIDIAN — LIVE SELF-DRAWING ARCHITECTURAL MULTIPLIER NETWORK -->
+  <div class="scene obsidian-bg" id="sc-b06">
+    <div class="swiss-frame"></div>
+    <div class="swiss-hdr"><span>অদৃশ্য মানি-মাল্টিপ্লায়ার নেটওয়ার্ক</span><span id="b06-live-sum" style="color:#E5B95C;opacity:1;font-size:34px;letter-spacing:1px;">মোট তৈরি: ৳ ১,০০,০০০</span></div>
+    <canvas id="cv-b06" width="1920" height="1080"></canvas>
+  </div>
+
+  <!-- SCENE 7: ARCHIVAL PAPER — THE ECONOMIST 10-COLUMN EXPONENTIAL CASCADE CHART -->
+  <div class="scene paper-bg" id="sc-b07">
+    <div class="swiss-frame"></div>
+    <div class="swiss-hdr"><span>মানি মাল্টিপ্লায়ার ফলাফল</span><span>১ লাখ → ১০ লাখ</span></div>
+    <canvas id="cv-b07" width="1920" height="1080"></canvas>
+  </div>
+
+  <!-- SCENE 8: DEEP OBSIDIAN — EDITORIAL SERIF TERM & PRECISION CHANNEL LOCKUP -->
+  <div class="scene obsidian-bg" id="sc-b08">
+    <div class="swiss-frame"></div>
+    <canvas id="cv-b08" width="1920" height="1080"></canvas>
+  </div>
+
+  <div id="wipe-curtain"></div>
+
+  <!-- Subtle Archival Paper Grain -->
+  <svg id="grain" width="1920" height="1080">
+    <filter id="nf"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"/></filter>
+    <rect width="1920" height="1080" filter="url(#nf)"/>
+  </svg>
+</div>
+
+<script src="/timeline_v6.js"></script>
+<script>
+const BN = '০১২৩৪৫৬৭৮৯';
+const toBn = s => String(s).replace(/[0-9]/g, d => BN[+d]);
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const easeOutCubic = x => { x = clamp01(x); return 1 - Math.pow(1 - x, 3); };
+const easeOutExpo = x => { x = clamp01(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+const easeInOut = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const easeOutBack = x => {
+  x = clamp01(x); const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+};
+
+// Format Bangladeshi Lakh/Comma style numbers nicely (e.g. 100000 -> ১,০০,০০০)
+function fmtTk(n) {
+  const s = String(Math.round(n));
+  if (s.length <= 3) return toBn(s);
+  const last3 = s.slice(-3);
+  const rest = s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+  return toBn(rest + ',' + last3);
+}
+
+// =========================================================================
+// SCENE 1: TACTILE ENGRAVED BANKNOTE STACK + PRECISION COUNTER (Archival Paper)
+// =========================================================================
+const ctx1 = document.getElementById('cv-b01').getContext('2d');
+function drawBanknoteDeposit(t, u) {
+  const ctx = ctx1;
+  ctx.clearRect(0, 0, 1920, 1080);
+
+  // Subtle architectural center axis
+  ctx.strokeStyle = 'rgba(17,19,24,0.06)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(960, 130); ctx.lineTo(960, 960); ctx.stroke();
+
+  // Draw crisp stacked tactile ৳১,০০০ Banknotes sliding cleanly into place!
+  const stackCount = 5;
+  for (let i = 0; i < stackCount; i++) {
+    const enter = easeOutExpo((u - i * 0.06) / 0.42);
+    if (enter <= 0.01) continue;
+    const bx = 960 - (1 - enter) * 520 + (i - 2) * 8;
+    const by = 435 - i * 16 + Math.sin(t * 2.5 + i * 0.4) * 2;
+    const bw = 640, bh = 288;
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate((-0.03 + i * 0.014) * enter);
+
+    // Soft realistic paper elevation shadow
+    ctx.shadowColor = 'rgba(17,19,24,0.18)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 18;
+    const g = ctx.createLinearGradient(-bw/2, -bh/2, bw/2, bh/2);
+    g.addColorStop(0, '#FDF8F2'); g.addColorStop(0.48, '#F6E7D8'); g.addColorStop(1, '#EAD2BC');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.roundRect(-bw/2, -bh/2, bw, bh, 14); ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+    // Engraved Guilloché Inner Border
+    ctx.strokeStyle = '#9F3A26'; ctx.lineWidth = 2.5;
+    ctx.strokeRect(-bw/2 + 18, -bh/2 + 18, bw - 36, bh - 36);
+    ctx.strokeStyle = 'rgba(159,58,38,0.28)'; ctx.lineWidth = 1.2;
+    ctx.strokeRect(-bw/2 + 28, -bh/2 + 28, bw - 56, bh - 56);
+
+    // Shimmering Metallic Security Foil Thread (Animated!)
+    const shim = 0.45 + 0.55 * Math.sin(t * 5 + i);
+    const sg = ctx.createLinearGradient(0, -bh/2, 0, bh/2);
+    sg.addColorStop(0, `rgba(194,149,56,${0.4 + 0.4*shim})`);
+    sg.addColorStop(0.5, `rgba(255,243,196,${0.95})`);
+    sg.addColorStop(1, `rgba(194,149,56,${0.4 + 0.4*shim})`);
+    ctx.fillStyle = sg;
+    ctx.fillRect(118, -bh/2 + 18, 12, bh - 36);
+
+    // Ornate Watermark Rosette
+    ctx.strokeStyle = 'rgba(15,118,110,0.22)'; ctx.lineWidth = 1.8;
+    for (let r = 28; r <= 76; r += 16) {
+      ctx.beginPath(); ctx.arc(-160, 0, r, 0, Math.PI * 2); ctx.stroke();
+    }
+    // Crisp Taka Engraving Typography on top note
+    ctx.fillStyle = '#7C2D12';
+    ctx.font = '700 24px "Hind Siliguri", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('বাংলাদেশ ব্যাংক · নগদ আমানত', -bw/2 + 44, -bh/2 + 64);
+    ctx.fillStyle = '#111318';
+    ctx.font = '700 84px "Hind Siliguri", sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText('৳ ১,০০০', bw/2 - 44, 34);
+    ctx.fillStyle = '#0F766E';
+    ctx.font = '600 22px "Hind Siliguri", sans-serif';
+    ctx.fillText('সিরিজ · ২০২৬', bw/2 - 44, bh/2 - 42);
+    ctx.restore();
+  }
+
+  // Rolling Clean Editorial Amount Below Banknotes
+  const roll = easeOutExpo((u - 0.12) / 0.65);
+  const amt = Math.round(100000 * roll);
+  ctx.fillStyle = '#111318';
+  ctx.font = '700 132px "Hind Siliguri", sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(`৳ ${fmtTk(amt)}`, 960, 775);
+
+  ctx.fillStyle = '#0F766E';
+  ctx.font = '600 32px "Noto Serif Bengali", serif';
+  ctx.fillText('আপনার ব্যাংকে জমা দেওয়া আসল টাকা', 960, 875);
+}
+
+// =========================================================================
+// SCENE 2: MACHINED BRUSHED-STEEL & BRASS BANK VAULT DIAL (Deep Obsidian)
+// =========================================================================
+const ctx2 = document.getElementById('cv-b02').getContext('2d');
+function drawVaultDial(t, u) {
+  const ctx = ctx2;
+  ctx.clearRect(0, 0, 1920, 1080);
+
+  const cx = 690, cy = 560;
+  const pop = easeOutExpo(u / 0.40);
+  // Vault dial spins smoothly then snaps locked!
+  const rot = u < 0.65
+    ? easeInOut(u / 0.65) * 2.6
+    : 2.6 - easeOutBack((u - 0.65) / 0.30) * 0.42;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(0.86 + 0.14 * pop, 0.86 + 0.14 * pop);
+
+  // Heavy Outer Vault Door Housing + 4 Locking Steel Bolts!
+  const boltExt = easeOutExpo((u - 0.55) / 0.32) * 34;
+  for (let b = 0; b < 4; b++) {
+    const ang = b * Math.PI / 2 + Math.PI / 4;
+    ctx.save(); ctx.rotate(ang);
+    const bg = ctx.createLinearGradient(0, -24, 0, 24);
+    bg.addColorStop(0, '#94A3B8'); bg.addColorStop(0.5, '#E2E8F0'); bg.addColorStop(1, '#475569');
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.roundRect(235 + boltExt, -22, 95, 44, 10); ctx.fill();
+    ctx.restore();
+  }
+
+  // Outer Machined Steel Bezel
+  const og = ctx.createLinearGradient(-300, -300, 300, 300);
+  og.addColorStop(0, '#3B4254'); og.addColorStop(0.5, '#1D222E'); og.addColorStop(1, '#0C0E14');
+  ctx.fillStyle = og;
+  ctx.shadowColor = 'rgba(0,0,0,0.72)'; ctx.shadowBlur = 65; ctx.shadowOffsetY = 26;
+  ctx.beginPath(); ctx.arc(0, 0, 295, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.strokeStyle = 'rgba(229,185,92,0.55)'; ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Rotating Precision Combination Dial
+  ctx.save(); ctx.rotate(rot);
+  const dg = ctx.createRadialGradient(-60, -60, 20, 0, 0, 225);
+  dg.addColorStop(0, '#2B3140'); dg.addColorStop(0.7, '#151922'); dg.addColorStop(1, '#0B0D12');
+  ctx.fillStyle = dg;
+  ctx.beginPath(); ctx.arc(0, 0, 225, 0, Math.PI * 2); ctx.fill();
+
+  // 60 Precision Machined Tick Marks
+  for (let k = 0; k < 60; k++) {
+    const a = (k / 60) * Math.PI * 2;
+    const major = k % 5 === 0;
+    ctx.strokeStyle = major ? '#E5B95C' : 'rgba(244,239,230,0.28)';
+    ctx.lineWidth = major ? 3 : 1.5;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * (major ? 186 : 198), Math.sin(a) * (major ? 186 : 198));
+    ctx.lineTo(Math.cos(a) * 214, Math.sin(a) * 214);
+    ctx.stroke();
+  }
+
+  // Brushed Brass 3-Spoke Vault Wheel Handle!
+  for (let s = 0; s < 3; s++) {
+    const a = s * (Math.PI * 2 / 3);
+    ctx.save(); ctx.rotate(a);
+    const spg = ctx.createLinearGradient(0, -14, 0, 14);
+    spg.addColorStop(0, '#F5D68E'); spg.addColorStop(0.5, '#C29538'); spg.addColorStop(1, '#7D5A16');
+    ctx.fillStyle = spg;
+    ctx.beginPath(); ctx.roundRect(18, -13, 132, 26, 13); ctx.fill();
+    ctx.restore();
+  }
+  const hub = ctx.createRadialGradient(-16, -16, 6, 0, 0, 52);
+  hub.addColorStop(0, '#FFF1C2'); hub.addColorStop(0.55, '#C29538'); hub.addColorStop(1, '#6E4E10');
+  ctx.fillStyle = hub;
+  ctx.beginPath(); ctx.arc(0, 0, 50, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // Fixed Top Brass Alignment Arrow
+  ctx.fillStyle = '#D9381E';
+  ctx.beginPath(); ctx.moveTo(0, -242); ctx.lineTo(-14, -272); ctx.lineTo(14, -272); ctx.closePath(); ctx.fill();
+  ctx.restore();
+
+  // Clean Editorial Typography on Right (Zero cheap box!)
+  const ta = easeOutCubic((u - 0.15) / 0.35);
+  ctx.save(); ctx.globalAlpha = ta;
+  ctx.fillStyle = '#E5B95C';
+  ctx.font = '600 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('সাধারণ ধারণা', 1120, 415);
+  ctx.fillStyle = '#F4EFE6';
+  ctx.font = '700 88px "Noto Serif Bengali", serif';
+  ctx.fillText('শক্ত ভল্টে', 1120, 520);
+  ctx.fillText('নিরাপদ?', 1120, 625);
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '400 32px "Hind Siliguri", sans-serif';
+  ctx.fillText('৳ ১,০০,০০০ — তালাবদ্ধ অবস্থায়', 1120, 710);
+  ctx.restore();
+}
+
+// =========================================================================
+// SCENE 5: PRECISION 10% RESERVE vs 90% LOAN SPLIT (Archival Paper)
+// =========================================================================
+const ctx5 = document.getElementById('cv-b05').getContext('2d');
+function drawReserveSplit(t, u) {
+  const ctx = ctx5;
+  ctx.clearRect(0, 0, 1920, 1080);
+
+  const split = easeInOut((u - 0.10) / 0.42);
+  const barY = 390, barH = 148;
+  const x0 = 160, totalW = 1600;
+  const w10 = totalW * 0.14; // slightly readable visual sliver for 10%
+  const w90 = totalW - w10;
+  const gap = split * 75;
+
+  // Left 10% Emerald Reserve Block
+  ctx.fillStyle = '#0F766E';
+  ctx.beginPath(); ctx.roundRect(x0, barY, w10, barH, [14, split > 0.1 ? 14 : 0, split > 0.1 ? 14 : 0, 14]); ctx.fill();
+  ctx.fillStyle = '#FAF7F0';
+  ctx.font = '700 44px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('১০%', x0 + w10 / 2, barY + barH / 2 - 14);
+  ctx.font = '600 22px "Hind Siliguri", sans-serif';
+  ctx.fillText('ভল্ট রিজার্ভ', x0 + w10 / 2, barY + barH / 2 + 28);
+
+  // Right 90% Vermilion Loan Block (Detaches smoothly right & pulses!)
+  const rx = x0 + w10 + gap;
+  const rw = w90 - gap;
+  ctx.shadowColor = 'rgba(217,56,30,0.22)'; ctx.shadowBlur = 34 * split; ctx.shadowOffsetY = 14 * split;
+  ctx.fillStyle = '#D9381E';
+  ctx.beginPath(); ctx.roundRect(rx, barY, rw, barH, [split > 0.1 ? 14 : 0, 14, 14, split > 0.1 ? 14 : 0]); ctx.fill();
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+  ctx.fillStyle = '#FAF7F0';
+  ctx.font = '700 68px "Hind Siliguri", sans-serif';
+  ctx.fillText('৯০%  —  ৳ ৯০,০০০', rx + rw / 2, barY + barH / 2 - 12);
+  ctx.font = '600 26px "Hind Siliguri", sans-serif';
+  ctx.fillText('সাথে সাথেই নতুন ঋণ হিসেবে বেরিয়ে যায়', rx + rw / 2, barY + barH / 2 + 38);
+
+  // Curved Precision Arrow shooting down to Borrower Card!
+  const arrU = easeOutExpo((u - 0.42) / 0.42);
+  if (arrU > 0.02) {
+    const sx = rx + rw * 0.5, sy = barY + barH + 16;
+    const ey = sy + 145 * arrU;
+    ctx.strokeStyle = '#111318'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, ey); ctx.stroke();
+    ctx.fillStyle = '#111318';
+    ctx.beginPath(); ctx.moveTo(sx, ey + 14); ctx.lineTo(sx - 12, ey - 6); ctx.lineTo(sx + 12, ey - 6); ctx.closePath(); ctx.fill();
+
+    // Clean Editorial Borrower Ledger Card
+    const ca = easeOutCubic((u - 0.54) / 0.30);
+    ctx.save(); ctx.globalAlpha = ca;
+    const cw = 640, ch = 136, cx = sx - cw / 2, cy = barY + barH + 188;
+    ctx.fillStyle = '#111318';
+    ctx.shadowColor = 'rgba(17,19,24,0.22)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 16;
+    ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 16); ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.fillStyle = '#E5B95C'; ctx.font = '600 22px "Hind Siliguri", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('নতুন ঋণগ্রহীতা · ব্যবসায়ী / ক্রেতা', cx + 38, cy + 46);
+    ctx.fillStyle = '#FAF7F0'; ctx.font = '700 48px "Hind Siliguri", sans-serif';
+    ctx.fillText('+ ৳ ৯০,০০০ নগদ লোন অনুমোদিত', cx + 38, cy + 98);
+    ctx.restore();
+  }
+
+  // Top Minimal Headline
+  ctx.fillStyle = '#111318'; ctx.textAlign = 'left';
+  ctx.font = '700 62px "Noto Serif Bengali", serif';
+  ctx.fillText('টাকাটা যেভাবে ভাগ হয়ে যায়:', 160, 275);
+}
+
+// =========================================================================
+// SCENE 6: LIVE SELF-DRAWING MULTIPLIER NODE NETWORK (Deep Obsidian)
+// =========================================================================
+const ctx6 = document.getElementById('cv-b06').getContext('2d');
+function drawMultiplierGraph(t, u) {
+  const ctx = ctx6;
+  ctx.clearRect(0, 0, 1920, 1080);
+
+  const nodes = [
+    { x: 280,  y: 540, title: 'ব্যাংক ক', amt: 100000, lbl: '৳ ১,০০,০০০', col: '#0D9488', at: 0.00 },
+    { x: 740,  y: 360, title: 'ব্যাংক খ', amt:  90000, lbl: '৳ ৯০,০০০',   col: '#E5B95C', at: 0.22 },
+    { x: 1200, y: 620, title: 'ব্যাংক গ', amt:  81000, lbl: '৳ ৮১,০০০',   col: '#E5B95C', at: 0.48 },
+    { x: 1620, y: 400, title: 'ব্যাংক ঘ', amt:  72900, lbl: '৳ ৭২,৯০০',   col: '#D9381E', at: 0.72 },
+  ];
+
+  // Calculate cumulative total dynamically
+  let total = 100000;
+  for (let i = 1; i < nodes.length; i++) {
+    const p = clamp01((u - nodes[i].at) / 0.20);
+    total += nodes[i].amt * easeOutCubic(p);
+  }
+  document.getElementById('b06-live-sum').textContent = `মোট তৈরি: ৳ ${fmtTk(total)}`;
+
+  // Draw curved self-drawing connections with moving brass money pulses!
+  for (let i = 0; i < nodes.length - 1; i++) {
+    const a = nodes[i], b = nodes[i + 1];
+    const lp = easeOutExpo((u - a.at - 0.05) / 0.22);
+    if (lp <= 0.01) continue;
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - 90;
+
+    // Sample quadratic curve up to lp
+    ctx.strokeStyle = 'rgba(229,185,92,0.85)'; ctx.lineWidth = 4;
+    ctx.beginPath();
+    const steps = 36;
+    for (let s = 0; s <= steps; s++) {
+      const k = (s / steps) * lp;
+      const px = (1-k)*(1-k)*a.x + 2*(1-k)*k*mx + k*k*b.x;
+      const py = (1-k)*(1-k)*a.y + 2*(1-k)*k*my + k*k*b.y;
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Glowing packet traveling along path
+    const pk = (t * 0.9 + i * 0.33) % 1.0;
+    if (pk <= lp) {
+      const px = (1-pk)*(1-pk)*a.x + 2*(1-pk)*pk*mx + pk*pk*b.x;
+      const py = (1-pk)*(1-pk)*a.y + 2*(1-pk)*pk*my + pk*pk*b.y;
+      ctx.fillStyle = '#FFF1C2';
+      ctx.shadowColor = '#E5B95C'; ctx.shadowBlur = 18;
+      ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    // Floating 90% Loan Tag along arc
+    if (lp > 0.55) {
+      ctx.fillStyle = '#D9381E';
+      ctx.beginPath(); ctx.roundRect(mx - 64, my - 18, 128, 38, 19); ctx.fill();
+      ctx.fillStyle = '#FAF7F0'; ctx.font = '700 20px "Hind Siliguri", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('৯০% ঋণ →', mx, my + 2);
+    }
+  }
+
+  // Draw Architectural Bank Nodes
+  for (const n of nodes) {
+    const np = easeOutBack((u - n.at) / 0.22);
+    if (np <= 0.01) continue;
+    ctx.save(); ctx.translate(n.x, n.y); ctx.scale(np, np);
+    // Subtle outer pulse ring
+    ctx.strokeStyle = n.col; ctx.globalAlpha = 0.25; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, 122 + Math.sin(t * 4) * 6, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = '#181C26'; ctx.strokeStyle = n.col; ctx.lineWidth = 3.5;
+    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 16;
+    ctx.beginPath(); ctx.arc(0, 0, 102, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+    ctx.fillStyle = '#94A3B8'; ctx.font = '600 24px "Hind Siliguri", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(n.title, 0, -24);
+    ctx.fillStyle = '#FAF7F0'; ctx.font = '700 32px "Hind Siliguri", sans-serif';
+    ctx.fillText(n.lbl, 0, 20);
+    ctx.restore();
+  }
+
+  // Editorial bottom takeaway line (NO ugly black box — clean typography directly on dark studio!)
+  ctx.fillStyle = 'rgba(244,239,230,0.72)'; ctx.font = '400 34px "Noto Serif Bengali", serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('একই ১ লাখ টাকা ব্যাংক থেকে ব্যাংকে ঘুরে নতুন টাকা তৈরি করতে থাকে...', 960, 915);
+}
+
+// =========================================================================
+// SCENE 7: THE ECONOMIST 10-COLUMN EXPONENTIAL CASCADE CHART (Archival Paper)
+// =========================================================================
+const ctx7 = document.getElementById('cv-b07').getContext('2d');
+function drawCascadeChart(t, u) {
+  const ctx = ctx7;
+  ctx.clearRect(0, 0, 1920, 1080);
+
+  // Subtle horizontal editorial gridlines
+  const baseY = 855, maxH = 510, startX = 165, gap = 116, barW = 82;
+  ctx.strokeStyle = 'rgba(17,19,24,0.10)'; ctx.lineWidth = 1.5;
+  for (let g = 0; g <= 5; g++) {
+    const gy = baseY - (maxH * g / 5);
+    ctx.beginPath(); ctx.moveTo(140, gy); ctx.lineTo(1380, gy); ctx.stroke();
+    ctx.fillStyle = '#64748B'; ctx.font = '600 22px "Hind Siliguri", sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(`৳ ${toBn(g * 2)} লা.`, 126, gy + 7);
+  }
+
+  const vals = [1.0, 1.9, 2.71, 3.44, 4.10, 5.22, 6.51, 7.82, 8.95, 10.0];
+  const peaks = [];
+  for (let i = 0; i < vals.length; i++) {
+    const bp = easeOutExpo((u - i * 0.055) / 0.30);
+    const h = (vals[i] / 10.0) * maxH * bp;
+    const x = startX + i * gap, y = baseY - h;
+    peaks.push([x + barW / 2, y]);
+
+    ctx.fillStyle = i === 9 ? '#D9381E' : (i === 0 ? '#0F766E' : '#1E293B');
+    ctx.beginPath(); ctx.roundRect(x, y, barW, Math.max(4, h), [8, 8, 0, 0]); ctx.fill();
+
+    // Crisp x-axis cycle number
+    ctx.fillStyle = '#475569'; ctx.font = '600 22px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`ধাপ ${toBn(i + 1)}`, x + barW / 2, baseY + 34);
+  }
+
+  // Smooth Vermilion Growth Curve across bar peaks
+  const cp = clamp01((u - 0.12) / 0.65);
+  const drawN = Math.floor(cp * (peaks.length - 1));
+  if (drawN >= 1) {
+    ctx.strokeStyle = '#C29538'; ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.moveTo(peaks[0][0], peaks[0][1] - 18);
+    for (let i = 1; i <= drawN; i++) ctx.lineTo(peaks[i][0], peaks[i][1] - 18);
+    ctx.stroke();
+  }
+
+  // Right Side Giant Clean Editorial Stat: 10x!
+  const sa = easeOutExpo((u - 0.42) / 0.38);
+  ctx.save(); ctx.globalAlpha = sa;
+  ctx.fillStyle = '#D9381E';
+  ctx.font = '700 220px "Hind Siliguri", sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('১০×', 1420, 480);
+  ctx.fillStyle = '#111318';
+  ctx.font = '700 46px "Noto Serif Bengali", serif';
+  ctx.fillText('৳ ১০,০০,০০০', 1426, 595);
+  ctx.fillStyle = '#475569';
+  ctx.font = '600 28px "Hind Siliguri", sans-serif';
+  ctx.fillText('কাগজে-কলমে মোট অর্থ তৈরি', 1426, 654);
+  ctx.restore();
+
+  ctx.fillStyle = '#111318'; ctx.font = '700 58px "Noto Serif Bengali", serif'; ctx.textAlign = 'left';
+  ctx.fillText('১ লাখ টাকা থেকে ১০ লাখ টাকার যাত্রা', 140, 225);
+}
+
+// =========================================================================
+// SCENE 8: EDITORIAL SERIF REVEAL -> PRECISION BRASS EMBLEM LOCKUP (Obsidian)
+// =========================================================================
+const ctx8 = document.getElementById('cv-b08').getContext('2d');
+function drawEditorialOutro(t, u) {
+  const ctx = ctx8;
+  ctx.clearRect(0, 0, 1920, 1080);
+
+  if (u < 0.48) {
+    // Part A: "ফ্র্যাকশনাল রিজার্ভ ব্যাংকিং"
+    const a = easeOutExpo(u / 0.25) * (u > 0.38 ? clamp01(1 - (u - 0.38) / 0.10) : 1);
+    ctx.save(); ctx.globalAlpha = a;
+    ctx.fillStyle = '#E5B95C'; ctx.font = '600 26px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('আধুনিক অর্থনীতির মূল নিয়ম', 960, 420);
+    ctx.strokeStyle = 'rgba(229,185,92,0.5)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(680, 452); ctx.lineTo(1240, 452); ctx.stroke();
+    ctx.fillStyle = '#FAF7F0'; ctx.font = '700 96px "Noto Serif Bengali", serif';
+    ctx.fillText('ফ্র্যাকশনাল রিজার্ভ ব্যাংকিং', 960, 565);
+    ctx.beginPath(); ctx.moveTo(680, 620); ctx.lineTo(1240, 620); ctx.stroke();
+    ctx.restore();
+  } else {
+    // Part B: Signature Minimalist "অদৃশ্য যন্ত্র" Brand Lockup with Precision Brass Geometric Rings!
+    const lu = (u - 0.48) / 0.52;
+    const a = easeOutExpo(lu / 0.35);
+    ctx.save(); ctx.globalAlpha = a;
+
+    // Minimalist rotating precision concentric brass rings behind emblem
+    ctx.save(); ctx.translate(960, 410);
+    ctx.strokeStyle = 'rgba(229,185,92,0.35)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.stroke();
+    ctx.rotate(t * 0.8);
+    ctx.strokeStyle = '#E5B95C'; ctx.lineWidth = 3; ctx.setLineDash([18, 12]);
+    ctx.beginPath(); ctx.arc(0, 0, 54, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#D9381E';
+    ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = '#FAF7F0'; ctx.font = '700 132px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('অদৃশ্য যন্ত্র', 960, 610);
+    ctx.fillStyle = '#E5B95C'; ctx.font = '500 38px "Noto Serif Bengali", serif';
+    ctx.fillText('পৃথিবী যেভাবে আসলে চলে', 960, 695);
+    ctx.restore();
+  }
+}
+
+// =========================================================================
+// MASTER TIMELINE-LOCKED 60FPS SEEK ENGINE (`window.__seekTo(t)`)
+// =========================================================================
+const TL = window.__TIMELINE_V6__;
+const ALL_IDS = ['sc-b01','sc-b02','sc-b03','sc-b04','sc-b05','sc-b06','sc-b07','sc-b08'];
+const DARK_SCENES = new Set(['vault_dial', 'vermilion_twist', 'multiplier_graph', 'editorial_outro']);
+
+function showOnly(id) {
+  for (const s of ALL_IDS) document.getElementById(s).classList.toggle('active', s === id);
+}
+
+window.__seekTo = function(t) {
+  let beat = TL.beats[TL.beats.length - 1];
+  for (const b of TL.beats) {
+    if (t >= b.start && t < b.end) { beat = b; break; }
+  }
+  const dt = Math.max(0, t - beat.start);
+  const u = clamp01(dt / Math.max(0.01, beat.dur));
+
+  document.getElementById('grain').classList.toggle('dark-mode', DARK_SCENES.has(beat.scene));
+  showOnly('sc-' + beat.id);
+
+  // Clean fast editorial curtain wipe on major dark/light polarity flips!
+  const wipe = document.getElementById('wipe-curtain');
+  if (beat.id !== 'b01' && dt < 0.16) {
+    const wp = easeOutExpo(dt / 0.16);
+    wipe.style.background = DARK_SCENES.has(beat.scene) ? '#F4EFE6' : '#101319';
+    wipe.style.transform = `translateY(${(-wp * 100).toFixed(1)}%)`;
+  } else {
+    wipe.style.transform = 'translateY(-110%)';
+  }
+
+  if (beat.scene === 'banknote_deposit') {
+    drawBanknoteDeposit(t, u);
+  } else if (beat.scene === 'vault_dial') {
+    drawVaultDial(t, u);
+  } else if (beat.scene === 'vermilion_twist') {
+    const pA = easeOutCubic(u / 0.25);
+    const pB = easeOutBack((u - 0.34) / 0.24);
+    const shake = (u > 0.34 && u < 0.48) ? Math.sin((u - 0.34) * 140) * (1 - (u - 0.34) / 0.14) * 12 : 0;
+    document.getElementById('b03-pre').style.opacity = pA;
+    document.getElementById('b03-main').style.opacity = u > 0.33 ? 1 : 0;
+    document.getElementById('b03-main').style.transform = `scale(${0.65 + 0.35 * pB}) translateX(${shake}px)`;
+    document.getElementById('b03-rule').style.width = `${(easeOutExpo((u - 0.45) / 0.40) * 100).toFixed(1)}%`;
+  } else if (beat.scene === 'phone_vs_vault') {
+    const lPop = easeOutExpo(u / 0.32);
+    const rPop = easeOutExpo((u - 0.26) / 0.35);
+    document.getElementById('b04-left').style.transform = `translateY(${(1 - lPop) * 55}px)`;
+    document.getElementById('b04-left').style.opacity = lPop;
+    document.getElementById('b04-right').style.opacity = rPop;
+
+    // Bar drains dramatically from 100% -> 10% as Mamun says "মাত্র দশ হাজার!"
+    const drain = easeInOut((u - 0.38) / 0.42);
+    const pct = 100 - 90 * drain;
+    const tk = Math.round(100000 - 90000 * drain);
+    document.getElementById('b04-bar').style.width = `${pct.toFixed(1)}%`;
+    document.getElementById('b04-bar').textContent = `${toBn(Math.round(pct))}%`;
+    document.getElementById('b04-vault-amt').textContent = `৳ ${fmtTk(tk)}`;
+    document.getElementById('b04-empty-lbl').style.opacity = clamp01((drain - 0.55) / 0.35);
+  } else if (beat.scene === 'reserve_split') {
+    drawReserveSplit(t, u);
+  } else if (beat.scene === 'multiplier_graph') {
+    drawMultiplierGraph(t, u);
+  } else if (beat.scene === 'cascade_chart') {
+    drawCascadeChart(t, u);
+  } else if (beat.scene === 'editorial_outro') {
+    drawEditorialOutro(t, u);
+  }
+};
+
+window.__seekTo(0);
+</script>
+</body>
+</html>

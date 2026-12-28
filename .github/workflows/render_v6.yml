@@ -1,0 +1,52 @@
+name: Render Odrishyo V6 Editorial 60FPS
+on:
+  workflow_dispatch:
+jobs:
+  slice:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm install --no-save playwright-core
+      - run: node render_slice.mjs ${{ matrix.part }} 12 slices/part_${{ matrix.part }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slice-${{ matrix.part }}
+          path: slices/part_${{ matrix.part }}.mp4
+          retention-days: 1
+
+  merge:
+    needs: slice
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: slices_dl
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Concat 60FPS slices & master organic BT.709 MP4
+        run: |
+          for i in 0 1 2 3 4 5 6 7 8 9 10 11; do
+            echo "file '$PWD/slices_dl/slice-$i/part_$i.mp4'" >> concat.txt
+          done
+          ffmpeg -y -f concat -safe 0 -i concat.txt -i v6_master_audio.wav \
+            -map 0:v -map 1:a \
+            -vf "noise=alls=1:allf=t" \
+            -c:v libx264 -preset medium -crf 16 -maxrate 12M -bufsize 24M \
+            -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+            -c:a aac -b:a 320k -ar 48000 \
+            -movflags +faststart+write_colr -shortest \
+            OdrishyoJontro_V6_Editorial_Cinema_60FPS_1080p.mp4
+          ls -lh OdrishyoJontro_V6_Editorial_Cinema_60FPS_1080p.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-v6-mp4
+          path: OdrishyoJontro_V6_Editorial_Cinema_60FPS_1080p.mp4
+          retention-days: 1
